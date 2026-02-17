@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whami IA</title>
+<style>
+body{
+  background:black;
+  color:white;
+  text-align:center;
+  font-family:Arial;
+}
+input{
+  padding:10px;
+  width:80%;
+  margin:10px;
+}
+button{
+  padding:10px;
+  margin:5px;
+  background:orange;
+  border:none;
+  color:black;
+  font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<h2>🔥 WHAMI IA 🔥</h2>
+<p>Assistant Free Fire Officiel</p>
+
+<input id="input" placeholder="Pose ta question...">
+<br>
+<button onclick="ask()">Envoyer</button>
+<button onclick="voice()">🎤 Parler</button>
+
+<p id="response"></p>
+
+<script>
+function ask(){
+  let text = document.getElementById("input").value.toLowerCase();
+  let reply = "";
+
+  if(text.includes("sensibilité")){
+    reply = "Sensi générale 95-100. Red Dot 90. 2x 85. 4x 75 🔥";
+  }
+  else if(text.includes("headshot")){
+    reply = "Vise le haut du torse puis monte légèrement pour le headshot.";
+  }
+  else if(text.includes("rank")){
+    reply = "Reste en cover, joue intelligent, ne rush pas sans info.";
+  }
+  else if(text.includes("hack")){
+    reply = "🚫 Whami TV interdit les hacks. On joue propre.";
+  }
+  else{
+    reply = "Je réfléchis Whami... améliore ta question.";
+  }
+
+  document.getElementById("response").innerText = reply;
+  speak(reply);
+}
+
+function speak(text){
+  let speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "fr-FR";
+  window.speechSynthesis.speak(speech);
+}
+
+function voice(){
+  let recognition = new webkitSpeechRecognition();
+  recognition.lang = "fr-FR";
+  recognition.start();
+
+  recognition.onresult = function(event){
+    document.getElementById("input").value = event.results[0][0].transcript;
+    ask();
+  }
+}
+</script>
+
+</body>
+</html>
